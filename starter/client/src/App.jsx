@@ -37,7 +37,7 @@ export default function App() {
     }
   }
 
-  const { isAuthenticated, loginWithRedirect, logout } = useAuth0()
+  const { isAuthenticated, isLoading, loginWithRedirect, logout } = useAuth0()
 
   return (
     <div>
@@ -67,7 +67,7 @@ function generateCurrentPage(isAuthenticated) {
     <Routes>
       <Route path="/" exact element={<Todos />} />
 
-      <Route path="/todos/:todoId/edit" element={<EditTodo />} />
+      <Route path="/todos/:todoId/edit" exact element={<EditTodo />} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>

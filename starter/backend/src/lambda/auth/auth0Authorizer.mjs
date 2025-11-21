@@ -4,6 +4,7 @@ import { createLogger } from '../../utils/logger.mjs'
 
 const logger = createLogger('auth')
 
+// Replace with your Auth0 tenant domain
 const jwksUrl = 'https://dev-swyiahy623v6dfat.us.auth0.com/.well-known/jwks.json'
 
 export async function handler(event) {
@@ -67,7 +68,5 @@ function getToken(authHeader) {
     throw new Error('Invalid authentication header')
 
   const split = authHeader.split(' ')
-  const token = split[1]
-
-  return token
+  return split[1]
 }
